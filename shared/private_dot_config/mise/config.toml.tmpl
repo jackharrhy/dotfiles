@@ -22,8 +22,10 @@ bun = "latest"
 go = "latest"
 uv = "latest"
 python = "latest"
+{{ if and (ne .machine "mug") (ne .machine "bowring") }}
 # vfox:jdx/vfox-gcloud does not bundle Python; CLOUDSDK_PYTHON (see [env]) points it at mise's python.
 gcloud = "latest"
+{{ end }}
 # Aqua's HTTP entry requires an explicit version; update after review.
 "aqua:1password/cli" = "2.41.1"
 # cf currently publishes its latest npm tag as a beta.

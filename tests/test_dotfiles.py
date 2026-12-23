@@ -232,7 +232,7 @@ test "$PKG_CONFIG_PATH[2]" = /existing/pkgconfig; or exit 9
                     self.assertFalse(config['settings'][setting])
                 self.assertFalse(config['settings']['task']['run_auto_install'])
                 if machine in ('mug', 'bowring'):
-                    self.assertFalse({'rust', 'core:erlang', 'elixir', 'github:odin-lang/Odin'}
+                    self.assertFalse({'rust', 'core:erlang', 'elixir', 'github:odin-lang/Odin', 'gcloud'}
                                      & config['tools'].keys())
                 lock = json.loads((self.home / 'skills-lock.json').read_text())
                 self.assertEqual('reverse-engineer-anything' in lock['skills'],
