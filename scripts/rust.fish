@@ -4,8 +4,8 @@ if not contains -- "$mode" install update
     echo 'Usage: rust.fish install|update' >&2
     exit 2
 end
-if test (hostname -s) = mug
-    echo 'Rust is not part of the Mug baseline.' >&2
+if contains -- (hostname -s) mug bowring
+    echo 'Rust is not part of the Mug/Bowring baseline.' >&2
     exit 1
 end
 if test -x "$HOME/.cargo/bin/rustup"

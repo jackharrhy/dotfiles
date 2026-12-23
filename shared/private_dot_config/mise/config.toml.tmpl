@@ -6,7 +6,7 @@ pin = false
 
 [settings.task]
 run_auto_install = false
-{{ if ne .machine "mug" }}
+{{ if and (ne .machine "mug") (ne .machine "bowring") }}
 
 [settings.erlang]
 compile = false
@@ -21,6 +21,9 @@ pnpm = "latest"
 bun = "latest"
 go = "latest"
 uv = "latest"
+python = "latest"
+# vfox:jdx/vfox-gcloud does not bundle Python; CLOUDSDK_PYTHON (see [env]) points it at mise's python.
+gcloud = "latest"
 # Aqua's HTTP entry requires an explicit version; update after review.
 "aqua:1password/cli" = "2.41.1"
 # cf currently publishes its latest npm tag as a beta.
@@ -56,7 +59,7 @@ uv = "latest"
 "github:dalance/procs" = { version = "latest", asset_pattern = "procs-*-x86_64-linux.zip" }
 "github:jdx/jactionlint" = { version = "latest", asset_pattern = "jactionlint_*_linux_amd64.tar.gz" }
 {{ end }}
-{{ if ne .machine "mug" }}
+{{ if and (ne .machine "mug") (ne .machine "bowring") }}
 "core:erlang" = "latest"
 "core:elixir" = "latest"
 {{ if eq .chezmoi.os "darwin" }}
@@ -69,3 +72,6 @@ uv = "latest"
 java = "26.0.1"
 "npm:vercel" = "latest"
 {{ end }}
+
+[env]
+CLOUDSDK_PYTHON = "{{ .chezmoi.homeDir }}/.local/share/mise/shims/python"

@@ -144,7 +144,7 @@ esac
         config.parent.mkdir()
         config.write_text('{"currentContext":"fixture"}\n')
         for machine, os_name in [('berg', 'darwin'), ('blue', 'darwin'),
-                                 ('newport', 'linux'), ('mug', 'linux')]:
+                                 ('newport', 'linux'), ('mug', 'linux'), ('bowring', 'linux')]:
             p = self.chezmoi('apply', '--force', machine=machine, os_name=os_name)
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertEqual(config.read_text(), '{"currentContext":"fixture"}\n')
@@ -208,7 +208,7 @@ test "$PKG_CONFIG_PATH[2]" = /existing/pkgconfig; or exit 9
         self.install_fixture()
         self.assertEqual(config.read_text(), original)
         fragment = folder / 'config.d/fleet.conf'
-        for name in ['blue', 'newport', 'mug']:
+        for name in ['blue', 'newport', 'mug', 'bowring']:
             p = self.run_command([ssh, '-G', '-F', str(fragment), name])
             self.assertEqual(p.returncode, 0, p.stderr)
             values = dict(line.split(' ', 1) for line in p.stdout.splitlines())
@@ -223,7 +223,7 @@ test "$PKG_CONFIG_PATH[2]" = /existing/pkgconfig; or exit 9
         bundled = self.home / '.codex/skills/.system/keep'
         bundled.parent.mkdir(parents=True)
         bundled.write_text('bundled\n')
-        for machine, os_name in [('berg', 'darwin'), ('blue', 'darwin'), ('newport', 'linux'), ('mug', 'linux')]:
+        for machine, os_name in [('berg', 'darwin'), ('blue', 'darwin'), ('newport', 'linux'), ('mug', 'linux'), ('bowring', 'linux')]:
             with self.subTest(machine=machine):
                 p = self.chezmoi('apply', '--force', machine=machine, os_name=os_name)
                 self.assertEqual(p.returncode, 0, p.stderr)
@@ -231,7 +231,7 @@ test "$PKG_CONFIG_PATH[2]" = /existing/pkgconfig; or exit 9
                 for setting in ('auto_install', 'exec_auto_install', 'not_found_auto_install'):
                     self.assertFalse(config['settings'][setting])
                 self.assertFalse(config['settings']['task']['run_auto_install'])
-                if machine == 'mug':
+                if machine in ('mug', 'bowring'):
                     self.assertFalse({'rust', 'core:erlang', 'elixir', 'github:odin-lang/Odin'}
                                      & config['tools'].keys())
                 lock = json.loads((self.home / 'skills-lock.json').read_text())

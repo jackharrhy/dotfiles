@@ -9,7 +9,7 @@ if test (uname -s) != Linux
     exit 1
 end
 set host (hostname -s)
-if not contains -- "$host" newport mug
+if not contains -- "$host" newport mug bowring
     echo 'Unrecognized Linux host; review its package list first.' >&2
     exit 1
 end
